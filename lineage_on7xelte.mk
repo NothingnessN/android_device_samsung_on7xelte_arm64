@@ -15,6 +15,9 @@
 #
 
 TARGET_FACE_UNLOCK_SUPPORTED := false
+#Arm64 BABY OW YEAH
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+
 # Inherit device configuration
 $(call inherit-product, device/samsung/on7xelte/device.mk)
 
