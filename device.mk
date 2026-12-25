@@ -1,4 +1,4 @@
-	w#
+#
 # Copyright (C) 2017 The LineageOS Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -142,20 +142,19 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service \
-    android.hardware.graphics.composer@2.2-service \
+    android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     gralloc.exynos7870 \
-    hwcomposer.exynos7870 \
-    memtrack.exynos7870 \
+    hwcomposer.universal7870 \
+    memtrack.universal7870 \
     libGLES_mali \
     libhwc2on1adapter \
     libhwc2onfbadapter \
     libion
 
-# Parmak izi blob'un hala exynos5 adında
-PRODUCT_PROPERTY_OVERRIDES += ro.hardware.fingerprint=exynos5
-
-$(call inherit-product, vendor/samsung/universal7870-common/samsung-slsi/samsung-slsi-vendor.mk)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.hardware.gralloc=exynos7870 \
+    ro.hardware.fingerprint=exynos5 ro.hardware.gralloc=exynos7870
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3
