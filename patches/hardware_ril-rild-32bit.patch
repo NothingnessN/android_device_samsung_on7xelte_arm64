@@ -1,0 +1,12 @@
+diff --git a/rild/Android.mk b/rild/Android.mk
+index d1c1b95..8d0e274 100644
+--- a/rild/Android.mk
++++ b/rild/Android.mk
+@@ -29,6 +29,7 @@ endif
+ LOCAL_MODULE_RELATIVE_PATH := hw
+ LOCAL_PROPRIETARY_MODULE := true
+ LOCAL_MODULE:= rild
++LOCAL_MULTILIB := 32
+ LOCAL_LICENSE_KINDS:= SPDX-license-identifier-Apache-2.0
+ LOCAL_LICENSE_CONDITIONS:= notice
+ LOCAL_NOTICE_FILE:= $(LOCAL_PATH)/NOTICE

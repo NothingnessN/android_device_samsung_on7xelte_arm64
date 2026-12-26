@@ -56,6 +56,10 @@ PRODUCT_COPY_FILES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
+    libbt-vendor \
+    libstagefrighthw \
+    libbt-vendor \
+    libstagefrighthw \
     android.hardware.bluetooth@1.0-impl \
     android.hardware.bluetooth@1.0-service \
     android.hardware.bluetooth.audio@2.1-impl \
@@ -355,3 +359,6 @@ PRODUCT_COPY_FILES += \
 
 # call the proprietary setup
 $(call inherit-product, vendor/samsung/on7xelte/on7xelte-vendor.mk)
+PRODUCT_PACKAGES += libion_exynos
+PRODUCT_COPY_FILES += device/samsung/on7xelte/bluetooth/bt_vendor.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/bluetooth/bt_vendor.conf
+PRODUCT_PACKAGES += android.hardware.gnss@1.0-service
