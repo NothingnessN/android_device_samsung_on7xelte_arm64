@@ -39,6 +39,3 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 	PRIVATE_BUILD_DESC="on7xeltedd-user 7.0 NRD90M G610FDDU1BRG2 release-keys"
 
 BUILD_FINGERPRINT := samsung/on7xeltedd/on7xelte:7.0/NRD90M/G610FDDU1BRG2:user/release-keys
-
-# D4RK OS crash-fix integration
-include packages/apps/ConfigCenter/product/d4rk_crash_fixes.mk
