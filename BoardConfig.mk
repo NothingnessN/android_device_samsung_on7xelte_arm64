@@ -304,3 +304,9 @@ BOARD_HAVE_SAMSUNG_WIFI          := true
 
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
+
+# VoLTE
+CUSTOM_APNS_FILE := device/samsung/on7xelte/configs/ims_apns.xml
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/on7xelte/sepolicy_private
+TARGET_LD_SHIM_LIBS += \
+    /system/lib/libsec-ims.so|libsecims_shim.so

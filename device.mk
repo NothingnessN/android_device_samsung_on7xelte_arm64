@@ -366,3 +366,12 @@ $(call inherit-product, vendor/samsung/on7xelte/on7xelte-vendor.mk)
 PRODUCT_PACKAGES += libion_exynos
 PRODUCT_COPY_FILES += device/samsung/on7xelte/bluetooth/bt_vendor.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/bluetooth/bt_vendor.conf
 PRODUCT_PACKAGES += android.hardware.gnss@1.0-service
+$(call inherit-product, vendor/samsung/on7xelte/ims/ims.mk)
+
+# VoLTE
+PRODUCT_PACKAGES += libsecims_shim
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.dbg.ims_volte_enable=1 \
+    persist.dbg.volte_avail_ovr=1
