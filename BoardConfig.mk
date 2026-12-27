@@ -56,10 +56,11 @@ TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 
 # Bluetooth
 BOARD_HAVE_BLUETOOTH := true
-BOARD_HAVE_BLUETOOTH_BCM := true
 BOARD_HAVE_SAMSUNG_BLUETOOTH := true
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(LOCAL_PATH)/bluetooth
 BOARD_CUSTOM_BT_CONFIG := $(LOCAL_PATH)/bluetooth/libbt_vndcfg.txt
+# BOARD_HAVE_BLUETOOTH_BCM := true
+USE_BLUETOOTH_BCM4343 := true
 
 include hardware/samsung_slsi-linaro/config/BoardConfig7870.mk
 
