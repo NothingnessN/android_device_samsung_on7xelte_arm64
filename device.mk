@@ -369,7 +369,9 @@ PRODUCT_PACKAGES += android.hardware.gnss@1.0-service
 $(call inherit-product, vendor/samsung/on7xelte/ims/ims.mk)
 
 # VoLTE
-PRODUCT_PACKAGES += libsecims_shim
+PRODUCT_PACKAGES += \
+    libsecims_shim \
+    libext2_uuid:32
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 PRODUCT_PROPERTY_OVERRIDES += \
