@@ -781,10 +781,18 @@ Return<void> Radio::setupDataCall_1_4(int32_t serial, V1_4::AccessNetwork access
     MAYBE_WRAP_V1_4_CALL(setupDataCall_1_4, serial, accessNetwork, dataProfileInfo, roamingAllowed,
                          reason, addresses, dnses);
 
-    MAYBE_WRAP_V1_2_CALL(setupDataCall_1_2, serial, (V1_2::AccessNetwork) accessNetwork, Get1_0DataProfileInfo(dataProfileInfo),
+    auto legacyProfile = Get1_0DataProfileInfo(dataProfileInfo);
+    // Android 13 omits the ID for non-persistent profiles. Samsung's legacy RIL
+    // uses the IMS ID to request P-CSCF via PCO. Leave shared APNs alone.
+    if (legacyProfile.profileId == V1_0::DataProfileId::INVALID &&
+        legacyProfile.supportedApnTypesBitmap == static_cast<int32_t>(V1_0::ApnTypes::IMS)) {
+        legacyProfile.profileId = V1_0::DataProfileId::IMS;
+    }
+
+    MAYBE_WRAP_V1_2_CALL(setupDataCall_1_2, serial, (V1_2::AccessNetwork) accessNetwork, legacyProfile,
                          dataProfileInfo.persistent, roamingAllowed, mRadioResponse->mDataRoaming, reason, addresses, dnses);
 
-    WRAP_V1_0_CALL(setupDataCall, serial, mRadioResponse->mRat, Get1_0DataProfileInfo(dataProfileInfo),
+    WRAP_V1_0_CALL(setupDataCall, serial, mRadioResponse->mRat, legacyProfile,
                          dataProfileInfo.persistent, roamingAllowed, mRadioResponse->mDataRoaming);
 }
 
