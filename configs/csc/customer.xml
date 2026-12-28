@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomerData>
+    <GeneralInfo>
+        <NbNetworkInfo>1</NbNetworkInfo>
+        <NetworkInfo>
+            <MCCMNC>28602</MCCMNC>
+            <NetworkName>Vodafone_TR</NetworkName>
+        </NetworkInfo>
+    </GeneralInfo>
+    <Settings>
+        <IMSSetting>
+            <NbSetting>1</NbSetting>
+            <Setting>
+                <NetworkName>Vodafone_TR</NetworkName>
+                <Version>3.0</Version>
+                <EnableIMS>true</EnableIMS>
+                <VoLTE>
+                    <EnableVoLTE>true</EnableVoLTE>
+                    <EnableVoiceoverWIFI>false</EnableVoiceoverWIFI>
+                    <EnableVideocall>true</EnableVideocall>
+                    <EnableVoLTEindicator>true</EnableVoLTEindicator>
+                    <Voice_Domain_Preference_EUTRAN>IMSPSVoicePreferred</Voice_Domain_Preference_EUTRAN>
+                    <Emregencycall_Domain>CS</Emregencycall_Domain>
+                    <SRVCCversion>10</SRVCCversion>
+                    <SS_Domain_Preference>PS_ONLY_VOLTEREGIED</SS_Domain_Preference>
+                    <SS_CSFBwithIMSerror>false</SS_CSFBwithIMSerror>
+                    <USSD_Domain_Preference>CS</USSD_Domain_Preference>
+                    <EnableSMSoverIP>true</EnableSMSoverIP>
+                </VoLTE>
+            </Setting>
+        </IMSSetting>
+    </Settings>
+</CustomerData>
