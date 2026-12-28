@@ -29,3 +29,22 @@ lookup tables need locale-independent casing, including on Turkish systems.
 The patch targets Android 13 `external/nist-sip` (fd748a5). Keep the IMS APK
 on the existing platform signing path. Include the updated legacy radio service
 in the same build so the framework receives Base64 SIM authentication responses.
+
+## In-call earpiece volume (Android 13)
+
+Apply the audio HAL patch once from the Android source root before building:
+
+```sh
+git -C hardware/samsung apply "$PWD/device/samsung/on7xelte/patches/hardware_samsung-earpiece-volume.patch"
+```
+
+The patch targets LineageOS `hardware/samsung` branch `lineage-20` (65fcb7b).
+`include/samsung_audio.h` opts this device into local receiver volume control.
+Keep its DAC ceiling in sync with the NB and WB handset paths in
+`configs/audio/mixer_paths_0.xml`. The patch is needed in addition to the
+header: rebuild `audio.primary.universal7870` and include the 32-bit HAL.
+
+On an active handset call, check single presses and held volume keys while
+listening to continuous speech. `adb shell tinymix 84` should show `DAC Gain`
+changing on both channels, with a maximum of 118. Switch to speaker and back,
+check that the previous handset level returns, and check playback after hangup.

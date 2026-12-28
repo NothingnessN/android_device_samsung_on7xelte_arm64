@@ -35,6 +35,10 @@
 #define SOUND_PLAYBACK_VOICE_DEVICE 2
 #define SOUND_CAPTURE_VOICE_DEVICE 2
 
+/* COD3026X: NB/WB handset DAC baseline, with up to 24 dB attenuation. */
+#define VOICE_EARPIECE_DAC_GAIN 118
+#define VOICE_EARPIECE_DAC_RANGE 48
+
 /* Wideband AMR callback */
 #ifndef RIL_UNSOL_SNDMGR_WB_AMR_REPORT
 #ifdef RIL_UNSOL_WB_AMR_STATE

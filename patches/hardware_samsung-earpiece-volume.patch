@@ -1,0 +1,66 @@
+diff --git a/audio/audio_hw.c b/audio/audio_hw.c
+index 712d3f8..159acbf 100644
+--- a/audio/audio_hw.c
++++ b/audio/audio_hw.c
+@@ -562,12 +562,49 @@ static struct audio_usecase *get_usecase_from_type(struct audio_device *adev,
+     return NULL;
+ }
+
++#ifdef VOICE_EARPIECE_DAC_GAIN
++/* Called under adev->lock. Only the active voice receiver owns the DAC. */
++static bool is_voice_earpiece(snd_device_t device)
++{
++    return device == SND_DEVICE_OUT_VOICE_EARPIECE ||
++           device == SND_DEVICE_OUT_VOICE_EARPIECE_WB;
++}
++
++static int set_earpiece_gain(struct audio_device *adev, float volume)
++{
++    struct mixer_card *card = adev_get_mixer_for_card(adev, MIXER_CARD);
++    struct mixer_ctl *ctl = card ? mixer_get_ctl_by_name(card->mixer, "DAC Gain") : NULL;
++    if (!ctl || mixer_ctl_get_num_values(ctl) != 2)
++        return -ENODEV;
++
++    if (!(volume >= 0.0f && volume <= 1.0f))
++        return -EINVAL;
++
++    const int gain = VOICE_EARPIECE_DAC_GAIN -
++            (int)((1.0f - volume) * VOICE_EARPIECE_DAC_RANGE + 0.5f);
++    const int values[] = { gain, gain };
++    return mixer_ctl_set_array(ctl, values, 2);
++}
++#endif
++
+ /* always called with adev lock held */
+ static int set_voice_volume_l(struct audio_device *adev, float volume)
+ {
+     int err = 0;
+
+     if (adev->mode == AUDIO_MODE_IN_CALL) {
++#ifdef VOICE_EARPIECE_DAC_GAIN
++        if (!adev->voice.in_call)
++            return 0; /* start_voice_call applies the cached level after routing. */
++
++        struct audio_usecase *call = get_usecase_from_id(adev, USECASE_VOICE_CALL);
++        if (call && is_voice_earpiece(call->out_snd_device)) {
++            int rc = set_earpiece_gain(adev, volume);
++            if (!rc)
++                return 0;
++            ALOGW("%s: cannot set receiver DAC gain (%d), using RIL", __func__, rc);
++        }
++#endif
+         set_voice_session_volume(adev->voice.session, volume);
+     }
+
+@@ -920,6 +957,11 @@ int disable_snd_device(struct audio_device *adev,
+               snd_device, snd_device_name);
+         list_for_each(node, &uc_info->mixer_list) {
+             mixer_card = node_to_item(node, struct mixer_card, uc_list_node[uc_info->id]);
++#ifdef VOICE_EARPIECE_DAC_GAIN
++            /* Direct writes are invisible to audio_route's cached control values. */
++            if (is_voice_earpiece(snd_device) && set_earpiece_gain(adev, 1.0f))
++                ALOGW("%s: cannot restore receiver DAC gain", __func__);
++#endif
+             audio_route_reset_and_update_path(mixer_card->audio_route, snd_device_name);
+             if (snd_device > SND_DEVICE_IN_BEGIN && out_uc_info != NULL) {
+                 /*
