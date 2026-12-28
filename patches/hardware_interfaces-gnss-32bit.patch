@@ -1,0 +1,10 @@
+--- a/gnss/1.0/default/Android.bp
++++ b/gnss/1.0/default/Android.bp
+@@ -42,6 +42,7 @@
+     relative_install_path: "hw",
+     vendor: true,
+     name: "android.hardware.gnss@1.0-service",
++    compile_multilib: "32",
+     defaults: ["hidl_defaults"],
+     init_rc: ["android.hardware.gnss@1.0-service.rc"],
+     srcs: ["service.cpp"],

@@ -11,6 +11,22 @@ Copyright (C) 2017 Siddhant Naik
 
 ------------------------------------------------------------------
 
+## Android 13 ARM64 boot (required for both SIM variants)
+
+From the ROM source root after syncing, before the first build:
+
+```sh
+bash device/samsung/on7xelte/patches/prepare-legacy-hal.sh
+```
+
+This applies the RIL and GNSS service patches outside the device tree. The
+Samsung GPS module and RIL shims are ARM32. Check the installed services after
+building: both should be ELF 32-bit ARM even on an ARM64 system.
+
+```sh
+file "$ANDROID_PRODUCT_OUT"/system/vendor/bin/hw/{rild,android.hardware.gnss@1.0-service}
+```
+
 ## Android 13 camera compatibility
 
 See [camera/README.md](camera/README.md) for the camera fixes, blob verification,
