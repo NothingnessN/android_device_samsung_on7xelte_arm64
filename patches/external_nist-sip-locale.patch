@@ -1,0 +1,1139 @@
+diff --git a/java/gov/nist/core/DuplicateNameValueList.java b/java/gov/nist/core/DuplicateNameValueList.java
+index 53450af..6cc9d46 100644
+--- a/java/gov/nist/core/DuplicateNameValueList.java
++++ b/java/gov/nist/core/DuplicateNameValueList.java
+@@ -24,4 +24,5 @@
+ package gov.nist.core;
+ 
++import java.util.Locale;
+ import java.io.Serializable;
+ import java.util.Collection;
+@@ -102,5 +103,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+ 
+     public void set(NameValue nv) {
+-        this.nameValueMap.put(nv.getName().toLowerCase(), nv);
++        this.nameValueMap.put(nv.getName().toLowerCase(Locale.ROOT), nv);
+     }
+ 
+@@ -110,5 +111,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+     public void set(String name, Object value) {
+         NameValue nameValue = new NameValue(name, value);
+-        nameValueMap.put(name.toLowerCase(), nameValue);
++        nameValueMap.put(name.toLowerCase(Locale.ROOT), nameValue);
+ 
+     }
+@@ -150,5 +151,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+      */
+     public Object getValue(String name) {
+-        Collection nv = this.getNameValue(name.toLowerCase());
++        Collection nv = this.getNameValue(name.toLowerCase(Locale.ROOT));
+         if (nv != null)
+             return nv;
+@@ -162,5 +163,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+      */
+     public Collection getNameValue(String name) {
+-        return (Collection) this.nameValueMap.get(name.toLowerCase());
++        return (Collection) this.nameValueMap.get(name.toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -169,5 +170,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+      */
+     public boolean hasNameValue(String name) {
+-        return nameValueMap.containsKey(name.toLowerCase());
++        return nameValueMap.containsKey(name.toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -176,5 +177,5 @@ public class DuplicateNameValueList implements Serializable, Cloneable {
+      */
+     public boolean delete(String name) {
+-        String lcName = name.toLowerCase();
++        String lcName = name.toLowerCase(Locale.ROOT);
+         if (this.nameValueMap.containsKey(lcName)) {
+             this.nameValueMap.remove(lcName);
+diff --git a/java/gov/nist/core/Host.java b/java/gov/nist/core/Host.java
+index 0e154ba..373adea 100644
+--- a/java/gov/nist/core/Host.java
++++ b/java/gov/nist/core/Host.java
+@@ -29,4 +29,5 @@
+ package gov.nist.core;
+ 
++import java.util.Locale;
+ import java.net.*;
+ 
+@@ -221,5 +222,5 @@ public class Host extends GenericObject {
+             //if this is an FQDN, make it lowercase to simplify processing
+             if(addressType == HOSTNAME)
+-                hostname = hostname.toLowerCase();
++                hostname = hostname.toLowerCase(Locale.ROOT);
+ 
+             //remove address scope zones if this is an IPv6 address as they
+diff --git a/java/gov/nist/core/LexerCore.java b/java/gov/nist/core/LexerCore.java
+index a05381f..8dd4da0 100644
+--- a/java/gov/nist/core/LexerCore.java
++++ b/java/gov/nist/core/LexerCore.java
+@@ -26,4 +26,5 @@
+ package gov.nist.core;
+ 
++import java.util.Locale;
+ import java.text.ParseException;
+ import java.util.Hashtable;
+@@ -176,5 +177,5 @@ public class LexerCore extends StringTokenizer {
+                 String id = ttoken();
+                 tok.tokenValue = id;
+-                String idUppercase = id.toUpperCase();
++                String idUppercase = id.toUpperCase(Locale.ROOT);
+                 if (currentLexer.containsKey(idUppercase)) {
+                     Integer type = (Integer) currentLexer.get(idUppercase);
+@@ -224,5 +225,5 @@ public class LexerCore extends StringTokenizer {
+             } else {
+                 String nexttok = getNextId();
+-                Integer cur = (Integer) currentLexer.get(nexttok.toUpperCase());
++                Integer cur = (Integer) currentLexer.get(nexttok.toUpperCase(Locale.ROOT));
+ 
+                 if (cur == null || cur.intValue() != tok)
+diff --git a/java/gov/nist/core/NameValue.java b/java/gov/nist/core/NameValue.java
+index 74a43b2..dafb420 100644
+--- a/java/gov/nist/core/NameValue.java
++++ b/java/gov/nist/core/NameValue.java
+@@ -29,4 +29,5 @@
+ package gov.nist.core;
+ 
++import java.util.Locale;
+ import java.util.Map.Entry;
+ 
+@@ -280,5 +281,5 @@ public class NameValue extends GenericObject implements Entry<String,String> {
+     @Override
+     public int hashCode() {
+-        return this.encode().toLowerCase().hashCode();
++        return this.encode().toLowerCase(Locale.ROOT).hashCode();
+     }
+ 
+diff --git a/java/gov/nist/core/NameValueList.java b/java/gov/nist/core/NameValueList.java
+index b30f694..746ef7f 100644
+--- a/java/gov/nist/core/NameValueList.java
++++ b/java/gov/nist/core/NameValueList.java
+@@ -29,4 +29,5 @@
+ package gov.nist.core;
+ 
++import java.util.Locale;
+ import java.util.concurrent.*;
+ 
+@@ -122,5 +123,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+ 
+     public void set(NameValue nv) {
+-        this.hmap.put(nv.getName().toLowerCase(), nv);
++        this.hmap.put(nv.getName().toLowerCase(Locale.ROOT), nv);
+     }
+ 
+@@ -130,5 +131,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+     public void set(String name, Object value) {
+         NameValue nameValue = new NameValue(name, value);
+-        hmap.put(name.toLowerCase(), nameValue);
++        hmap.put(name.toLowerCase(Locale.ROOT), nameValue);
+ 
+     }
+@@ -171,5 +172,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public Object getValue(String name) {
+-        NameValue nv = this.getNameValue(name.toLowerCase());
++        NameValue nv = this.getNameValue(name.toLowerCase(Locale.ROOT));
+         if (nv != null)
+             return nv.getValueAsObject();
+@@ -184,5 +185,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public NameValue getNameValue(String name) {
+-        return (NameValue) this.hmap.get(name.toLowerCase());
++        return (NameValue) this.hmap.get(name.toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -194,5 +195,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public boolean hasNameValue(String name) {
+-        return hmap.containsKey(name.toLowerCase());
++        return hmap.containsKey(name.toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -203,5 +204,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public boolean delete(String name) {
+-        String lcName = name.toLowerCase();
++        String lcName = name.toLowerCase(Locale.ROOT);
+         if (this.hmap.containsKey(lcName)) {
+             this.hmap.remove(lcName);
+@@ -285,5 +286,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public boolean containsKey(Object key) {
+-        return this.hmap.containsKey(key.toString().toLowerCase());
++        return this.hmap.containsKey(key.toString().toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -309,5 +310,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public NameValue get(Object key) {
+-        return this.hmap.get(key.toString().toLowerCase());
++        return this.hmap.get(key.toString().toLowerCase(Locale.ROOT));
+     }
+ 
+@@ -337,5 +338,5 @@ public class NameValueList implements Serializable, Cloneable, Map<String,NameVa
+      */
+     public NameValue remove(Object key) {
+-        return this.hmap.remove(key.toString().toLowerCase());
++        return this.hmap.remove(key.toString().toLowerCase(Locale.ROOT));
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/address/SipUri.java b/java/gov/nist/javax/sip/address/SipUri.java
+index 4ab16fc..4063985 100644
+--- a/java/gov/nist/javax/sip/address/SipUri.java
++++ b/java/gov/nist/javax/sip/address/SipUri.java
+@@ -93,5 +93,5 @@ public class SipUri extends GenericURI implements javax.sip.address.SipURI , Sip
+             && scheme.compareToIgnoreCase(SIPS) != 0)
+             throw new IllegalArgumentException("bad scheme " + scheme);
+-        this.scheme = scheme.toLowerCase();
++        this.scheme = scheme.toLowerCase(Locale.ROOT);
+     }
+ 
+@@ -999,5 +999,5 @@ public class SipUri extends GenericURI implements javax.sip.address.SipURI , Sip
+             || transport.compareToIgnoreCase("TCP") == 0
+             || transport.compareToIgnoreCase("SCTP") == 0) {
+-            NameValue nv = new NameValue(TRANSPORT, transport.toLowerCase());
++            NameValue nv = new NameValue(TRANSPORT, transport.toLowerCase(Locale.ROOT));
+             uriParms.set(nv);
+         } else
+diff --git a/java/gov/nist/javax/sip/header/AuthenticationHeader.java b/java/gov/nist/javax/sip/header/AuthenticationHeader.java
+index 760a03a..980cb0e 100644
+--- a/java/gov/nist/javax/sip/header/AuthenticationHeader.java
++++ b/java/gov/nist/javax/sip/header/AuthenticationHeader.java
+@@ -27,4 +27,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import gov.nist.core.*;
+ import gov.nist.javax.sip.header.ims.ParameterNamesIms;
+@@ -104,5 +105,5 @@ public abstract class AuthenticationHeader extends ParametersHeader {
+      */
+     public void setParameter(String name, String value) throws ParseException {
+-        NameValue nv = super.parameters.getNameValue(name.toLowerCase());
++        NameValue nv = super.parameters.getNameValue(name.toLowerCase(Locale.ROOT));
+         if (nv == null) {
+             nv = new NameValue(name, value);
+diff --git a/java/gov/nist/javax/sip/header/AuthenticationInfo.java b/java/gov/nist/javax/sip/header/AuthenticationInfo.java
+index fadd7ba..83d98f5 100644
+--- a/java/gov/nist/javax/sip/header/AuthenticationInfo.java
++++ b/java/gov/nist/javax/sip/header/AuthenticationInfo.java
+@@ -24,4 +24,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import gov.nist.core.*;
+ import java.text.ParseException;
+@@ -208,5 +209,5 @@ public final class AuthenticationInfo
+         if (name == null)
+             throw new NullPointerException("null name");
+-        NameValue nv = super.parameters.getNameValue(name.toLowerCase());
++        NameValue nv = super.parameters.getNameValue(name.toLowerCase(Locale.ROOT));
+         if (nv == null) {
+             nv = new NameValue(name, value);
+diff --git a/java/gov/nist/javax/sip/header/CSeq.java b/java/gov/nist/javax/sip/header/CSeq.java
+index 3909b34..039f81e 100644
+--- a/java/gov/nist/javax/sip/header/CSeq.java
++++ b/java/gov/nist/javax/sip/header/CSeq.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import gov.nist.javax.sip.message.SIPRequest;
+ 
+@@ -114,5 +115,5 @@ public class CSeq extends SIPHeader implements javax.sip.header.CSeqHeader {
+ 
+     protected StringBuffer encodeBody(StringBuffer buffer) {
+-        return buffer.append(seqno).append(SP).append(method.toUpperCase());
++        return buffer.append(seqno).append(SP).append(method.toUpperCase(Locale.ROOT));
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/header/NameMap.java b/java/gov/nist/javax/sip/header/NameMap.java
+index 3d7a2a4..9480ba6 100644
+--- a/java/gov/nist/javax/sip/header/NameMap.java
++++ b/java/gov/nist/javax/sip/header/NameMap.java
+@@ -25,4 +25,5 @@
+ */
+ package gov.nist.javax.sip.header;
++import java.util.Locale;
+ import gov.nist.core.*;
+ import gov.nist.javax.sip.header.ims.*;
+@@ -45,10 +46,10 @@ public class NameMap implements SIPHeaderNames, PackageNames {
+     protected static void putNameMap(String headerName, String className) {
+         nameMap.put(
+-            headerName.toLowerCase(),
++            headerName.toLowerCase(Locale.ROOT),
+             className);
+     }
+ 
+     public static Class getClassFromName(String headerName) {
+-        String className = (String) nameMap.get(headerName.toLowerCase());
++        String className = (String) nameMap.get(headerName.toLowerCase(Locale.ROOT));
+         if (className == null)
+             return null;
+@@ -72,5 +73,5 @@ public class NameMap implements SIPHeaderNames, PackageNames {
+         String headerName,
+         String className) {
+-        nameMap.put(headerName.toLowerCase(), className);
++        nameMap.put(headerName.toLowerCase(Locale.ROOT), className);
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/header/Protocol.java b/java/gov/nist/javax/sip/header/Protocol.java
+index 33c3bcb..4846986 100644
+--- a/java/gov/nist/javax/sip/header/Protocol.java
++++ b/java/gov/nist/javax/sip/header/Protocol.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import java.text.ParseException;
+ 
+@@ -69,9 +70,9 @@ public class Protocol extends SIPObject {
+ 
+     public StringBuffer encode(StringBuffer buffer) {
+-        buffer.append(protocolName.toUpperCase())
++        buffer.append(protocolName.toUpperCase(Locale.ROOT))
+                 .append(SLASH)
+                 .append(protocolVersion)
+                 .append(SLASH)
+-                .append(transport.toUpperCase());
++                .append(transport.toUpperCase(Locale.ROOT));
+ 
+         return buffer;
+diff --git a/java/gov/nist/javax/sip/header/Route.java b/java/gov/nist/javax/sip/header/Route.java
+index 257f29b..cecdf46 100644
+--- a/java/gov/nist/javax/sip/header/Route.java
++++ b/java/gov/nist/javax/sip/header/Route.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import gov.nist.javax.sip.address.AddressImpl;
+ 
+@@ -74,5 +75,5 @@ public class Route
+      */
+     public int hashCode() {
+-        return this.address.getHostPort().encode().toLowerCase().hashCode();
++        return this.address.getHostPort().encode().toLowerCase(Locale.ROOT).hashCode();
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/header/SIPHeaderNamesCache.java b/java/gov/nist/javax/sip/header/SIPHeaderNamesCache.java
+index 19d33b3..7c1492b 100644
+--- a/java/gov/nist/javax/sip/header/SIPHeaderNamesCache.java
++++ b/java/gov/nist/javax/sip/header/SIPHeaderNamesCache.java
+@@ -1,4 +1,5 @@
+ package gov.nist.javax.sip.header;
+ 
++import java.util.Locale;
+ import java.util.HashMap;
+ import java.lang.reflect.Field;
+@@ -19,5 +20,5 @@ public abstract class SIPHeaderNamesCache
+                 try {
+                     String value = (String) field.get(null);
+-                    String lowerCase = value.toLowerCase();
++                    String lowerCase = value.toLowerCase(Locale.ROOT);
+                     lowercaseMap.put(value, lowerCase);
+                     lowercaseMap.put(lowerCase, lowerCase);
+@@ -31,5 +32,5 @@ public abstract class SIPHeaderNamesCache
+         String lowerCase = (String) lowercaseMap.get(headerName);
+         if (lowerCase == null) {
+-            return headerName.toLowerCase();
++            return headerName.toLowerCase(Locale.ROOT);
+         }
+         else {
+diff --git a/java/gov/nist/javax/sip/header/ims/SecurityAgree.java b/java/gov/nist/javax/sip/header/ims/SecurityAgree.java
+index 6c172c8..7357128 100644
+--- a/java/gov/nist/javax/sip/header/ims/SecurityAgree.java
++++ b/java/gov/nist/javax/sip/header/ims/SecurityAgree.java
+@@ -34,4 +34,5 @@ package gov.nist.javax.sip.header.ims;
+ 
+ 
++import java.util.Locale;
+ import java.text.ParseException;
+ import javax.sip.InvalidArgumentException;
+@@ -94,5 +95,5 @@ public abstract class SecurityAgree
+             throw new NullPointerException("null value");
+ 
+-        NameValue nv = super.parameters.getNameValue(name.toLowerCase());
++        NameValue nv = super.parameters.getNameValue(name.toLowerCase(Locale.ROOT));
+         if (nv == null)
+         {
+diff --git a/java/gov/nist/javax/sip/message/SIPMessage.java b/java/gov/nist/javax/sip/message/SIPMessage.java
+index be27681..e007fe3 100644
+--- a/java/gov/nist/javax/sip/message/SIPMessage.java
++++ b/java/gov/nist/javax/sip/message/SIPMessage.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.message;
+ 
++import java.util.Locale;
+ import gov.nist.core.InternalErrorHandler;
+ import gov.nist.javax.sip.SIPConstants;
+@@ -837,5 +838,5 @@ public abstract class SIPMessage extends MessageObject implements javax.sip.mess
+         if (topVia != null
+                 && topVia.getBranch() != null
+-                && topVia.getBranch().toUpperCase().startsWith(
++                && topVia.getBranch().toUpperCase(Locale.ROOT).startsWith(
+                         SIPConstants.BRANCH_MAGIC_COOKIE_UPPER_CASE)) {
+             // Bis 09 compatible branch assignment algorithm.
+@@ -843,7 +844,7 @@ public abstract class SIPMessage extends MessageObject implements javax.sip.mess
+             // identifier.
+             if (this.getCSeq().getMethod().equals(Request.CANCEL))
+-                return (topVia.getBranch() + ":" + this.getCSeq().getMethod()).toLowerCase();
++                return (topVia.getBranch() + ":" + this.getCSeq().getMethod()).toLowerCase(Locale.ROOT);
+             else
+-                return topVia.getBranch().toLowerCase();
++                return topVia.getBranch().toLowerCase(Locale.ROOT);
+         } else {
+             // Old style client so construct the transaction identifier
+@@ -871,5 +872,5 @@ public abstract class SIPMessage extends MessageObject implements javax.sip.mess
+                 retval.append(Request.CANCEL);
+             }
+-            return retval.toString().toLowerCase().replace(":", "-").replace("@", "-")
++            return retval.toString().toLowerCase(Locale.ROOT).replace(":", "-").replace("@", "-")
+                     + Utils.getSignature();
+         }
+@@ -1407,5 +1408,5 @@ public abstract class SIPMessage extends MessageObject implements javax.sip.mess
+      */
+     public String getHeaderAsFormattedString(String name) {
+-        String lowerCaseName = name.toLowerCase();
++        String lowerCaseName = name.toLowerCase(Locale.ROOT);
+         if (this.nameTable.containsKey(lowerCaseName)) {
+             return this.nameTable.get(lowerCaseName).toString();
+diff --git a/java/gov/nist/javax/sip/message/SIPRequest.java b/java/gov/nist/javax/sip/message/SIPRequest.java
+index 25304c2..24c8f13 100644
+--- a/java/gov/nist/javax/sip/message/SIPRequest.java
++++ b/java/gov/nist/javax/sip/message/SIPRequest.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.message;
+ 
++import java.util.Locale;
+ import gov.nist.javax.sip.address.*;
+ import gov.nist.core.*;
+@@ -576,5 +577,5 @@ public final class SIPRequest extends SIPMessage implements javax.sip.message.Re
+             }
+         }
+-        return retval.toString().toLowerCase();
++        return retval.toString().toLowerCase(Locale.ROOT);
+ 
+     }
+@@ -610,5 +611,5 @@ public final class SIPRequest extends SIPMessage implements javax.sip.message.Re
+             }
+         }
+-        return retval.toString().toLowerCase();
++        return retval.toString().toLowerCase(Locale.ROOT);
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/message/SIPResponse.java b/java/gov/nist/javax/sip/message/SIPResponse.java
+index 57fe507..69436f5 100644
+--- a/java/gov/nist/javax/sip/message/SIPResponse.java
++++ b/java/gov/nist/javax/sip/message/SIPResponse.java
+@@ -29,4 +29,5 @@
+ package gov.nist.javax.sip.message;
+ 
++import java.util.Locale;
+ import gov.nist.core.InternalErrorHandler;
+ import gov.nist.javax.sip.Utils;
+@@ -584,5 +585,5 @@ public final class SIPResponse
+             }
+         }
+-        return retval.toString().toLowerCase();
++        return retval.toString().toLowerCase(Locale.ROOT);
+     }
+ 
+@@ -614,5 +615,5 @@ public final class SIPResponse
+             }
+         }
+-        return retval.toString().toLowerCase();
++        return retval.toString().toLowerCase(Locale.ROOT);
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/parser/DateParser.java b/java/gov/nist/javax/sip/parser/DateParser.java
+index 1898129..884d48d 100644
+--- a/java/gov/nist/javax/sip/parser/DateParser.java
++++ b/java/gov/nist/javax/sip/parser/DateParser.java
+@@ -66,5 +66,5 @@ public class DateParser extends HeaderParser {
+             time(cal);
+             lexer.match(' ');
+-            String tzone = this.lexer.ttoken().toLowerCase();
++            String tzone = this.lexer.ttoken().toLowerCase(Locale.ROOT);
+             if (!"gmt".equals(tzone))
+                 throw createParseException("Bad Time Zone " + tzone);
+diff --git a/java/gov/nist/javax/sip/parser/HeaderParser.java b/java/gov/nist/javax/sip/parser/HeaderParser.java
+index 3d1624f..c72746b 100644
+--- a/java/gov/nist/javax/sip/parser/HeaderParser.java
++++ b/java/gov/nist/javax/sip/parser/HeaderParser.java
+@@ -51,5 +51,5 @@ public class HeaderParser extends Parser {
+         try {
+             String tok = lexer.ttoken();
+-            String id = tok.toLowerCase();
++            String id = tok.toLowerCase(Locale.ROOT);
+ 
+             if (TokenNames.MON.equalsIgnoreCase(id))
+@@ -88,5 +88,5 @@ public class HeaderParser extends Parser {
+             retval.set(Calendar.DAY_OF_MONTH, day);
+             lexer.match(' ');
+-            String month = lexer.ttoken().toLowerCase();
++            String month = lexer.ttoken().toLowerCase(Locale.ROOT);
+             if (month.equals("jan")) {
+                 retval.set(Calendar.MONTH, Calendar.JANUARY);
+diff --git a/java/gov/nist/javax/sip/parser/Lexer.java b/java/gov/nist/javax/sip/parser/Lexer.java
+index 628d858..ea3cbb6 100644
+--- a/java/gov/nist/javax/sip/parser/Lexer.java
++++ b/java/gov/nist/javax/sip/parser/Lexer.java
+@@ -26,4 +26,5 @@
+ package gov.nist.javax.sip.parser;
+ 
++import java.util.Locale;
+ import gov.nist.core.*;
+ 
+@@ -102,6 +103,6 @@ public class Lexer extends LexerCore {
+                     addKeyword(TokenNames.BYE, TokenTypes.BYE);
+                     addKeyword(TokenNames.INVITE, TokenTypes.INVITE);
+-                    addKeyword(TokenNames.SIP.toUpperCase(), TokenTypes.SIP);
+-                    addKeyword(TokenNames.SIPS.toUpperCase(), TokenTypes.SIPS);
++                    addKeyword(TokenNames.SIP.toUpperCase(Locale.ROOT), TokenTypes.SIP);
++                    addKeyword(TokenNames.SIPS.toUpperCase(Locale.ROOT), TokenTypes.SIPS);
+                     addKeyword(TokenNames.SUBSCRIBE, TokenTypes.SUBSCRIBE);
+                     addKeyword(TokenNames.NOTIFY, TokenTypes.NOTIFY);
+@@ -112,198 +113,198 @@ public class Lexer extends LexerCore {
+ 
+                 } else if (lexerName.equals("command_keywordLexer")) {
+-                    addKeyword(ErrorInfoHeader.NAME.toUpperCase(),
++                    addKeyword(ErrorInfoHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ERROR_INFO);
+-                    addKeyword(AllowEventsHeader.NAME.toUpperCase(),
++                    addKeyword(AllowEventsHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ALLOW_EVENTS);
+-                    addKeyword(AuthenticationInfoHeader.NAME.toUpperCase(),
++                    addKeyword(AuthenticationInfoHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.AUTHENTICATION_INFO);
+-                    addKeyword(EventHeader.NAME.toUpperCase(), TokenTypes.EVENT);
+-                    addKeyword(MinExpiresHeader.NAME.toUpperCase(),
++                    addKeyword(EventHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.EVENT);
++                    addKeyword(MinExpiresHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.MIN_EXPIRES);
+-                    addKeyword(RSeqHeader.NAME.toUpperCase(), TokenTypes.RSEQ);
+-                    addKeyword(RAckHeader.NAME.toUpperCase(), TokenTypes.RACK);
+-                    addKeyword(ReasonHeader.NAME.toUpperCase(),
++                    addKeyword(RSeqHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.RSEQ);
++                    addKeyword(RAckHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.RACK);
++                    addKeyword(ReasonHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REASON);
+-                    addKeyword(ReplyToHeader.NAME.toUpperCase(),
++                    addKeyword(ReplyToHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REPLY_TO);
+-                    addKeyword(SubscriptionStateHeader.NAME.toUpperCase(),
++                    addKeyword(SubscriptionStateHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SUBSCRIPTION_STATE);
+-                    addKeyword(TimeStampHeader.NAME.toUpperCase(),
++                    addKeyword(TimeStampHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.TIMESTAMP);
+-                    addKeyword(InReplyToHeader.NAME.toUpperCase(),
++                    addKeyword(InReplyToHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.IN_REPLY_TO);
+-                    addKeyword(MimeVersionHeader.NAME.toUpperCase(),
++                    addKeyword(MimeVersionHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.MIME_VERSION);
+-                    addKeyword(AlertInfoHeader.NAME.toUpperCase(),
++                    addKeyword(AlertInfoHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ALERT_INFO);
+-                    addKeyword(FromHeader.NAME.toUpperCase(), TokenTypes.FROM);
+-                    addKeyword(ToHeader.NAME.toUpperCase(), TokenTypes.TO);
+-                    addKeyword(ReferToHeader.NAME.toUpperCase(),
++                    addKeyword(FromHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.FROM);
++                    addKeyword(ToHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.TO);
++                    addKeyword(ReferToHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REFER_TO);
+-                    addKeyword(ViaHeader.NAME.toUpperCase(), TokenTypes.VIA);
+-                    addKeyword(UserAgentHeader.NAME.toUpperCase(),
++                    addKeyword(ViaHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.VIA);
++                    addKeyword(UserAgentHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.USER_AGENT);
+-                    addKeyword(ServerHeader.NAME.toUpperCase(),
++                    addKeyword(ServerHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SERVER);
+-                    addKeyword(AcceptEncodingHeader.NAME.toUpperCase(),
++                    addKeyword(AcceptEncodingHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ACCEPT_ENCODING);
+-                    addKeyword(AcceptHeader.NAME.toUpperCase(),
++                    addKeyword(AcceptHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ACCEPT);
+-                    addKeyword(AllowHeader.NAME.toUpperCase(), TokenTypes.ALLOW);
+-                    addKeyword(RouteHeader.NAME.toUpperCase(), TokenTypes.ROUTE);
+-                    addKeyword(AuthorizationHeader.NAME.toUpperCase(),
++                    addKeyword(AllowHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.ALLOW);
++                    addKeyword(RouteHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.ROUTE);
++                    addKeyword(AuthorizationHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.AUTHORIZATION);
+-                    addKeyword(ProxyAuthorizationHeader.NAME.toUpperCase(),
++                    addKeyword(ProxyAuthorizationHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.PROXY_AUTHORIZATION);
+-                    addKeyword(RetryAfterHeader.NAME.toUpperCase(),
++                    addKeyword(RetryAfterHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.RETRY_AFTER);
+-                    addKeyword(ProxyRequireHeader.NAME.toUpperCase(),
++                    addKeyword(ProxyRequireHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.PROXY_REQUIRE);
+-                    addKeyword(ContentLanguageHeader.NAME.toUpperCase(),
++                    addKeyword(ContentLanguageHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_LANGUAGE);
+-                    addKeyword(UnsupportedHeader.NAME.toUpperCase(),
++                    addKeyword(UnsupportedHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.UNSUPPORTED);
+-                    addKeyword(SupportedHeader.NAME.toUpperCase(),
++                    addKeyword(SupportedHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SUPPORTED);
+-                    addKeyword(WarningHeader.NAME.toUpperCase(),
++                    addKeyword(WarningHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.WARNING);
+-                    addKeyword(MaxForwardsHeader.NAME.toUpperCase(),
++                    addKeyword(MaxForwardsHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.MAX_FORWARDS);
+-                    addKeyword(DateHeader.NAME.toUpperCase(), TokenTypes.DATE);
+-                    addKeyword(PriorityHeader.NAME.toUpperCase(),
++                    addKeyword(DateHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.DATE);
++                    addKeyword(PriorityHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.PRIORITY);
+-                    addKeyword(ProxyAuthenticateHeader.NAME.toUpperCase(),
++                    addKeyword(ProxyAuthenticateHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.PROXY_AUTHENTICATE);
+-                    addKeyword(ContentEncodingHeader.NAME.toUpperCase(),
++                    addKeyword(ContentEncodingHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_ENCODING);
+-                    addKeyword(ContentLengthHeader.NAME.toUpperCase(),
++                    addKeyword(ContentLengthHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_LENGTH);
+-                    addKeyword(SubjectHeader.NAME.toUpperCase(),
++                    addKeyword(SubjectHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SUBJECT);
+-                    addKeyword(ContentTypeHeader.NAME.toUpperCase(),
++                    addKeyword(ContentTypeHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_TYPE);
+-                    addKeyword(ContactHeader.NAME.toUpperCase(),
++                    addKeyword(ContactHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTACT);
+-                    addKeyword(CallIdHeader.NAME.toUpperCase(),
++                    addKeyword(CallIdHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CALL_ID);
+-                    addKeyword(RequireHeader.NAME.toUpperCase(),
++                    addKeyword(RequireHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REQUIRE);
+-                    addKeyword(ExpiresHeader.NAME.toUpperCase(),
++                    addKeyword(ExpiresHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.EXPIRES);
+-                    addKeyword(RecordRouteHeader.NAME.toUpperCase(),
++                    addKeyword(RecordRouteHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.RECORD_ROUTE);
+-                    addKeyword(OrganizationHeader.NAME.toUpperCase(),
++                    addKeyword(OrganizationHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ORGANIZATION);
+-                    addKeyword(CSeqHeader.NAME.toUpperCase(), TokenTypes.CSEQ);
+-                    addKeyword(AcceptLanguageHeader.NAME.toUpperCase(),
++                    addKeyword(CSeqHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.CSEQ);
++                    addKeyword(AcceptLanguageHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.ACCEPT_LANGUAGE);
+-                    addKeyword(WWWAuthenticateHeader.NAME.toUpperCase(),
++                    addKeyword(WWWAuthenticateHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.WWW_AUTHENTICATE);
+-                    addKeyword(CallInfoHeader.NAME.toUpperCase(),
++                    addKeyword(CallInfoHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CALL_INFO);
+-                    addKeyword(ContentDispositionHeader.NAME.toUpperCase(),
++                    addKeyword(ContentDispositionHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_DISPOSITION);
+                     // And now the dreaded short forms....
+-                    addKeyword(TokenNames.K.toUpperCase(), TokenTypes.SUPPORTED);
+-                    addKeyword(TokenNames.C.toUpperCase(),
++                    addKeyword(TokenNames.K.toUpperCase(Locale.ROOT), TokenTypes.SUPPORTED);
++                    addKeyword(TokenNames.C.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_TYPE);
+-                    addKeyword(TokenNames.E.toUpperCase(),
++                    addKeyword(TokenNames.E.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_ENCODING);
+-                    addKeyword(TokenNames.F.toUpperCase(), TokenTypes.FROM);
+-                    addKeyword(TokenNames.I.toUpperCase(), TokenTypes.CALL_ID);
+-                    addKeyword(TokenNames.M.toUpperCase(), TokenTypes.CONTACT);
+-                    addKeyword(TokenNames.L.toUpperCase(),
++                    addKeyword(TokenNames.F.toUpperCase(Locale.ROOT), TokenTypes.FROM);
++                    addKeyword(TokenNames.I.toUpperCase(Locale.ROOT), TokenTypes.CALL_ID);
++                    addKeyword(TokenNames.M.toUpperCase(Locale.ROOT), TokenTypes.CONTACT);
++                    addKeyword(TokenNames.L.toUpperCase(Locale.ROOT),
+                             TokenTypes.CONTENT_LENGTH);
+-                    addKeyword(TokenNames.S.toUpperCase(), TokenTypes.SUBJECT);
+-                    addKeyword(TokenNames.T.toUpperCase(), TokenTypes.TO);
+-                    addKeyword(TokenNames.U.toUpperCase(),
++                    addKeyword(TokenNames.S.toUpperCase(Locale.ROOT), TokenTypes.SUBJECT);
++                    addKeyword(TokenNames.T.toUpperCase(Locale.ROOT), TokenTypes.TO);
++                    addKeyword(TokenNames.U.toUpperCase(Locale.ROOT),
+                             TokenTypes.ALLOW_EVENTS); // JvB: added
+-                    addKeyword(TokenNames.V.toUpperCase(), TokenTypes.VIA);
+-                    addKeyword(TokenNames.R.toUpperCase(), TokenTypes.REFER_TO);
+-                    addKeyword(TokenNames.O.toUpperCase(), TokenTypes.EVENT); // Bug
++                    addKeyword(TokenNames.V.toUpperCase(Locale.ROOT), TokenTypes.VIA);
++                    addKeyword(TokenNames.R.toUpperCase(Locale.ROOT), TokenTypes.REFER_TO);
++                    addKeyword(TokenNames.O.toUpperCase(Locale.ROOT), TokenTypes.EVENT); // Bug
+                                                                                 // fix
+                                                                                 // by
+                                                                                 // Mario
+                                                                                 // Mantak
+-                    addKeyword(TokenNames.X.toUpperCase(), TokenTypes.SESSIONEXPIRES_TO); // Bug fix by Jozef Saniga
++                    addKeyword(TokenNames.X.toUpperCase(Locale.ROOT), TokenTypes.SESSIONEXPIRES_TO); // Bug fix by Jozef Saniga
+                     
+                     // JvB: added to support RFC3903
+-                    addKeyword(SIPETagHeader.NAME.toUpperCase(),
++                    addKeyword(SIPETagHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SIP_ETAG);
+-                    addKeyword(SIPIfMatchHeader.NAME.toUpperCase(),
++                    addKeyword(SIPIfMatchHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SIP_IF_MATCH);
+ 
+                     // pmusgrave: Add RFC4028 and ReferredBy
+-                    addKeyword(SessionExpiresHeader.NAME.toUpperCase(),
++                    addKeyword(SessionExpiresHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SESSIONEXPIRES_TO);
+-                    addKeyword(MinSEHeader.NAME.toUpperCase(),
++                    addKeyword(MinSEHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.MINSE_TO);
+-                    addKeyword(ReferredByHeader.NAME.toUpperCase(),
++                    addKeyword(ReferredByHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REFERREDBY_TO);
+ 
+                     // pmusgrave RFC3891
+-                    addKeyword(ReplacesHeader.NAME.toUpperCase(),
++                    addKeyword(ReplacesHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.REPLACES_TO);
+                     //jean deruelle RFC3911
+-                    addKeyword(JoinHeader.NAME.toUpperCase(),
++                    addKeyword(JoinHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.JOIN_TO);
+ 
+                     // IMS Headers
+-                    addKeyword(PathHeader.NAME.toUpperCase(), TokenTypes.PATH);
+-                    addKeyword(ServiceRouteHeader.NAME.toUpperCase(),
++                    addKeyword(PathHeader.NAME.toUpperCase(Locale.ROOT), TokenTypes.PATH);
++                    addKeyword(ServiceRouteHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SERVICE_ROUTE);
+-                    addKeyword(PAssertedIdentityHeader.NAME.toUpperCase(),
++                    addKeyword(PAssertedIdentityHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_ASSERTED_IDENTITY);
+-                    addKeyword(PPreferredIdentityHeader.NAME.toUpperCase(),
++                    addKeyword(PPreferredIdentityHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_PREFERRED_IDENTITY);
+-                    addKeyword(PrivacyHeader.NAME.toUpperCase(),
++                    addKeyword(PrivacyHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.PRIVACY);
+ 
+                     // issued by Miguel Freitas
+-                    addKeyword(PCalledPartyIDHeader.NAME.toUpperCase(),
++                    addKeyword(PCalledPartyIDHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_CALLED_PARTY_ID);
+-                    addKeyword(PAssociatedURIHeader.NAME.toUpperCase(),
++                    addKeyword(PAssociatedURIHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_ASSOCIATED_URI);
+-                    addKeyword(PVisitedNetworkIDHeader.NAME.toUpperCase(),
++                    addKeyword(PVisitedNetworkIDHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_VISITED_NETWORK_ID);
+                     addKeyword(PChargingFunctionAddressesHeader.NAME
+-                            .toUpperCase(),
++                            .toUpperCase(Locale.ROOT),
+                             TokenTypes.P_CHARGING_FUNCTION_ADDRESSES);
+-                    addKeyword(PChargingVectorHeader.NAME.toUpperCase(),
++                    addKeyword(PChargingVectorHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_VECTOR_CHARGING);
+-                    addKeyword(PAccessNetworkInfoHeader.NAME.toUpperCase(),
++                    addKeyword(PAccessNetworkInfoHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_ACCESS_NETWORK_INFO);
+-                    addKeyword(PMediaAuthorizationHeader.NAME.toUpperCase(),
++                    addKeyword(PMediaAuthorizationHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_MEDIA_AUTHORIZATION);
+ 
+-                    addKeyword(SecurityServerHeader.NAME.toUpperCase(),
++                    addKeyword(SecurityServerHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SECURITY_SERVER);
+-                    addKeyword(SecurityVerifyHeader.NAME.toUpperCase(),
++                    addKeyword(SecurityVerifyHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SECURITY_VERIFY);
+-                    addKeyword(SecurityClientHeader.NAME.toUpperCase(),
++                    addKeyword(SecurityClientHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.SECURITY_CLIENT);
+ 
+                     // added by aayush@rancore
+-                    addKeyword(PUserDatabaseHeader.NAME.toUpperCase(),
++                    addKeyword(PUserDatabaseHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_USER_DATABASE);
+ 
+                     // added by aayush@rancore
+-                    addKeyword(PProfileKeyHeader.NAME.toUpperCase(),
++                    addKeyword(PProfileKeyHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_PROFILE_KEY);
+ 
+                     // added by aayush@rancore
+-                    addKeyword(PServedUserHeader.NAME.toUpperCase(),
++                    addKeyword(PServedUserHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_SERVED_USER);
+ 
+                     // added by aayush@rancore
+-                    addKeyword(PPreferredServiceHeader.NAME.toUpperCase(),
++                    addKeyword(PPreferredServiceHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_PREFERRED_SERVICE);
+ 
+                     // added by aayush@rancore
+-                    addKeyword(PAssertedServiceHeader.NAME.toUpperCase(),
++                    addKeyword(PAssertedServiceHeader.NAME.toUpperCase(Locale.ROOT),
+                             TokenTypes.P_ASSERTED_SERVICE);
+                     
+                     // added References header
+-                    addKeyword(ReferencesHeader.NAME.toUpperCase(),TokenTypes.REFERENCES);
++                    addKeyword(ReferencesHeader.NAME.toUpperCase(Locale.ROOT),TokenTypes.REFERENCES);
+ 
+                     // end //
+@@ -311,11 +312,11 @@ public class Lexer extends LexerCore {
+ 
+                 } else if (lexerName.equals("status_lineLexer")) {
+-                    addKeyword(TokenNames.SIP.toUpperCase(), TokenTypes.SIP);
++                    addKeyword(TokenNames.SIP.toUpperCase(Locale.ROOT), TokenTypes.SIP);
+                 } else if (lexerName.equals("request_lineLexer")) {
+-                    addKeyword(TokenNames.SIP.toUpperCase(), TokenTypes.SIP);
++                    addKeyword(TokenNames.SIP.toUpperCase(Locale.ROOT), TokenTypes.SIP);
+                 } else if (lexerName.equals("sip_urlLexer")) {
+-                    addKeyword(TokenNames.TEL.toUpperCase(), TokenTypes.TEL);
+-                    addKeyword(TokenNames.SIP.toUpperCase(), TokenTypes.SIP);
+-                    addKeyword(TokenNames.SIPS.toUpperCase(), TokenTypes.SIPS);
++                    addKeyword(TokenNames.TEL.toUpperCase(Locale.ROOT), TokenTypes.TEL);
++                    addKeyword(TokenNames.SIP.toUpperCase(Locale.ROOT), TokenTypes.SIP);
++                    addKeyword(TokenNames.SIPS.toUpperCase(Locale.ROOT), TokenTypes.SIPS);
+                 }
+             }
+diff --git a/java/gov/nist/javax/sip/parser/ParserFactory.java b/java/gov/nist/javax/sip/parser/ParserFactory.java
+index e38cbf9..ae6a841 100644
+--- a/java/gov/nist/javax/sip/parser/ParserFactory.java
++++ b/java/gov/nist/javax/sip/parser/ParserFactory.java
+@@ -25,4 +25,5 @@
+ */
+ package gov.nist.javax.sip.parser;
++import java.util.Locale;
+ import gov.nist.javax.sip.parser.ims.*;
+ import gov.nist.javax.sip.header.ims.*;
+@@ -58,223 +59,223 @@ public class ParserFactory {
+         constructorArgs = new Class[1];
+         constructorArgs[0] = String.class;
+-        parserTable.put(ReplyToHeader.NAME.toLowerCase(), ReplyToParser.class);
++        parserTable.put(ReplyToHeader.NAME.toLowerCase(Locale.ROOT), ReplyToParser.class);
+ 
+         parserTable.put(
+-            InReplyToHeader.NAME.toLowerCase(),
++            InReplyToHeader.NAME.toLowerCase(Locale.ROOT),
+             InReplyToParser.class);
+ 
+         parserTable.put(
+-            AcceptEncodingHeader.NAME.toLowerCase(),
++            AcceptEncodingHeader.NAME.toLowerCase(Locale.ROOT),
+             AcceptEncodingParser.class);
+ 
+         parserTable.put(
+-            AcceptLanguageHeader.NAME.toLowerCase(),
++            AcceptLanguageHeader.NAME.toLowerCase(Locale.ROOT),
+             AcceptLanguageParser.class);
+ 
+         parserTable.put("t", ToParser.class);
+-        parserTable.put(ToHeader.NAME.toLowerCase(), ToParser.class);
++        parserTable.put(ToHeader.NAME.toLowerCase(Locale.ROOT), ToParser.class);
+ 
+-        parserTable.put(FromHeader.NAME.toLowerCase(), FromParser.class);
++        parserTable.put(FromHeader.NAME.toLowerCase(Locale.ROOT), FromParser.class);
+         parserTable.put("f", FromParser.class);
+ 
+-        parserTable.put(CSeqHeader.NAME.toLowerCase(), CSeqParser.class);
++        parserTable.put(CSeqHeader.NAME.toLowerCase(Locale.ROOT), CSeqParser.class);
+ 
+-        parserTable.put(ViaHeader.NAME.toLowerCase(), ViaParser.class);
++        parserTable.put(ViaHeader.NAME.toLowerCase(Locale.ROOT), ViaParser.class);
+         parserTable.put("v", ViaParser.class);
+ 
+-        parserTable.put(ContactHeader.NAME.toLowerCase(), ContactParser.class);
++        parserTable.put(ContactHeader.NAME.toLowerCase(Locale.ROOT), ContactParser.class);
+         parserTable.put("m", ContactParser.class);
+ 
+         parserTable.put(
+-            ContentTypeHeader.NAME.toLowerCase(),
++            ContentTypeHeader.NAME.toLowerCase(Locale.ROOT),
+             ContentTypeParser.class);
+         parserTable.put("c", ContentTypeParser.class);
+ 
+         parserTable.put(
+-            ContentLengthHeader.NAME.toLowerCase(),
++            ContentLengthHeader.NAME.toLowerCase(Locale.ROOT),
+             ContentLengthParser.class);
+         parserTable.put("l", ContentLengthParser.class);
+ 
+         parserTable.put(
+-            AuthorizationHeader.NAME.toLowerCase(),
++            AuthorizationHeader.NAME.toLowerCase(Locale.ROOT),
+             AuthorizationParser.class);
+ 
+         parserTable.put(
+-            WWWAuthenticateHeader.NAME.toLowerCase(),
++            WWWAuthenticateHeader.NAME.toLowerCase(Locale.ROOT),
+             WWWAuthenticateParser.class);
+ 
+-        parserTable.put(CallIdHeader.NAME.toLowerCase(), CallIDParser.class);
++        parserTable.put(CallIdHeader.NAME.toLowerCase(Locale.ROOT), CallIDParser.class);
+         parserTable.put("i", CallIDParser.class);
+ 
+-        parserTable.put(RouteHeader.NAME.toLowerCase(), RouteParser.class);
++        parserTable.put(RouteHeader.NAME.toLowerCase(Locale.ROOT), RouteParser.class);
+ 
+         parserTable.put(
+-            RecordRouteHeader.NAME.toLowerCase(),
++            RecordRouteHeader.NAME.toLowerCase(Locale.ROOT),
+             RecordRouteParser.class);
+ 
+-        parserTable.put(DateHeader.NAME.toLowerCase(), DateParser.class);
++        parserTable.put(DateHeader.NAME.toLowerCase(Locale.ROOT), DateParser.class);
+ 
+         parserTable.put(
+-            ProxyAuthorizationHeader.NAME.toLowerCase(),
++            ProxyAuthorizationHeader.NAME.toLowerCase(Locale.ROOT),
+             ProxyAuthorizationParser.class);
+ 
+         parserTable.put(
+-            ProxyAuthenticateHeader.NAME.toLowerCase(),
++            ProxyAuthenticateHeader.NAME.toLowerCase(Locale.ROOT),
+             ProxyAuthenticateParser.class);
+ 
+         parserTable.put(
+-            RetryAfterHeader.NAME.toLowerCase(),
++            RetryAfterHeader.NAME.toLowerCase(Locale.ROOT),
+             RetryAfterParser.class);
+ 
+-        parserTable.put(RequireHeader.NAME.toLowerCase(), RequireParser.class);
++        parserTable.put(RequireHeader.NAME.toLowerCase(Locale.ROOT), RequireParser.class);
+ 
+         parserTable.put(
+-            ProxyRequireHeader.NAME.toLowerCase(),
++            ProxyRequireHeader.NAME.toLowerCase(Locale.ROOT),
+             ProxyRequireParser.class);
+ 
+         parserTable.put(
+-            TimeStampHeader.NAME.toLowerCase(),
++            TimeStampHeader.NAME.toLowerCase(Locale.ROOT),
+             TimeStampParser.class);
+ 
+         parserTable.put(
+-            UnsupportedHeader.NAME.toLowerCase(),
++            UnsupportedHeader.NAME.toLowerCase(Locale.ROOT),
+             UnsupportedParser.class);
+ 
+         parserTable.put(
+-            UserAgentHeader.NAME.toLowerCase(),
++            UserAgentHeader.NAME.toLowerCase(Locale.ROOT),
+             UserAgentParser.class);
+ 
+         parserTable.put(
+-            SupportedHeader.NAME.toLowerCase(),
++            SupportedHeader.NAME.toLowerCase(Locale.ROOT),
+             SupportedParser.class);
+         // bug fix by Steve Crosley
+         parserTable.put("k", SupportedParser.class);
+ 
+-        parserTable.put(ServerHeader.NAME.toLowerCase(), ServerParser.class);
++        parserTable.put(ServerHeader.NAME.toLowerCase(Locale.ROOT), ServerParser.class);
+ 
+-        parserTable.put(SubjectHeader.NAME.toLowerCase(), SubjectParser.class);
++        parserTable.put(SubjectHeader.NAME.toLowerCase(Locale.ROOT), SubjectParser.class);
+         parserTable.put( "s", SubjectParser.class); // JvB: added
+ 
+         parserTable.put(
+-            SubscriptionStateHeader.NAME.toLowerCase(),
++            SubscriptionStateHeader.NAME.toLowerCase(Locale.ROOT),
+             SubscriptionStateParser.class);
+ 
+         parserTable.put(
+-            MaxForwardsHeader.NAME.toLowerCase(),
++            MaxForwardsHeader.NAME.toLowerCase(Locale.ROOT),
+             MaxForwardsParser.class);
+ 
+         parserTable.put(
+-            MimeVersionHeader.NAME.toLowerCase(),
++            MimeVersionHeader.NAME.toLowerCase(Locale.ROOT),
+             MimeVersionParser.class);
+ 
+         parserTable.put(
+-            MinExpiresHeader.NAME.toLowerCase(),
++            MinExpiresHeader.NAME.toLowerCase(Locale.ROOT),
+             MinExpiresParser.class);
+ 
+         parserTable.put(
+-            OrganizationHeader.NAME.toLowerCase(),
++            OrganizationHeader.NAME.toLowerCase(Locale.ROOT),
+             OrganizationParser.class);
+ 
+         parserTable.put(
+-            PriorityHeader.NAME.toLowerCase(),
++            PriorityHeader.NAME.toLowerCase(Locale.ROOT),
+             PriorityParser.class);
+ 
+-        parserTable.put(RAckHeader.NAME.toLowerCase(), RAckParser.class);
++        parserTable.put(RAckHeader.NAME.toLowerCase(Locale.ROOT), RAckParser.class);
+ 
+-        parserTable.put(RSeqHeader.NAME.toLowerCase(), RSeqParser.class);
++        parserTable.put(RSeqHeader.NAME.toLowerCase(Locale.ROOT), RSeqParser.class);
+ 
+-        parserTable.put(ReasonHeader.NAME.toLowerCase(), ReasonParser.class);
++        parserTable.put(ReasonHeader.NAME.toLowerCase(Locale.ROOT), ReasonParser.class);
+ 
+-        parserTable.put(WarningHeader.NAME.toLowerCase(), WarningParser.class);
++        parserTable.put(WarningHeader.NAME.toLowerCase(Locale.ROOT), WarningParser.class);
+ 
+-        parserTable.put(ExpiresHeader.NAME.toLowerCase(), ExpiresParser.class);
++        parserTable.put(ExpiresHeader.NAME.toLowerCase(Locale.ROOT), ExpiresParser.class);
+ 
+-        parserTable.put(EventHeader.NAME.toLowerCase(), EventParser.class);
++        parserTable.put(EventHeader.NAME.toLowerCase(Locale.ROOT), EventParser.class);
+         parserTable.put("o", EventParser.class);
+ 
+         parserTable.put(
+-            ErrorInfoHeader.NAME.toLowerCase(),
++            ErrorInfoHeader.NAME.toLowerCase(Locale.ROOT),
+             ErrorInfoParser.class);
+ 
+         parserTable.put(
+-            ContentLanguageHeader.NAME.toLowerCase(),
++            ContentLanguageHeader.NAME.toLowerCase(Locale.ROOT),
+             ContentLanguageParser.class);
+ 
+         parserTable.put(
+-            ContentEncodingHeader.NAME.toLowerCase(),
++            ContentEncodingHeader.NAME.toLowerCase(Locale.ROOT),
+             ContentEncodingParser.class);
+         parserTable.put("e", ContentEncodingParser.class);
+ 
+         parserTable.put(
+-            ContentDispositionHeader.NAME.toLowerCase(),
++            ContentDispositionHeader.NAME.toLowerCase(Locale.ROOT),
+             ContentDispositionParser.class);
+ 
+         parserTable.put(
+-            CallInfoHeader.NAME.toLowerCase(),
++            CallInfoHeader.NAME.toLowerCase(Locale.ROOT),
+             CallInfoParser.class);
+ 
+         parserTable.put(
+-            AuthenticationInfoHeader.NAME.toLowerCase(),
++            AuthenticationInfoHeader.NAME.toLowerCase(Locale.ROOT),
+             AuthenticationInfoParser.class);
+ 
+-        parserTable.put(AllowHeader.NAME.toLowerCase(), AllowParser.class);
++        parserTable.put(AllowHeader.NAME.toLowerCase(Locale.ROOT), AllowParser.class);
+ 
+         parserTable.put(
+-            AllowEventsHeader.NAME.toLowerCase(),
++            AllowEventsHeader.NAME.toLowerCase(Locale.ROOT),
+             AllowEventsParser.class);
+         parserTable.put("u", AllowEventsParser.class);
+ 
+         parserTable.put(
+-            AlertInfoHeader.NAME.toLowerCase(),
++            AlertInfoHeader.NAME.toLowerCase(Locale.ROOT),
+             AlertInfoParser.class);
+ 
+-        parserTable.put(AcceptHeader.NAME.toLowerCase(), AcceptParser.class);
++        parserTable.put(AcceptHeader.NAME.toLowerCase(Locale.ROOT), AcceptParser.class);
+ 
+-        parserTable.put(ReferToHeader.NAME.toLowerCase(), ReferToParser.class);
++        parserTable.put(ReferToHeader.NAME.toLowerCase(Locale.ROOT), ReferToParser.class);
+         // Was missing (bug noticed by Steve Crossley)
+         parserTable.put("r", ReferToParser.class);
+ 
+         // JvB: added to support RFC3903 PUBLISH
+-        parserTable.put(SIPETagHeader.NAME.toLowerCase(), SIPETagParser.class);
+-        parserTable.put(SIPIfMatchHeader.NAME.toLowerCase(), SIPIfMatchParser.class);
++        parserTable.put(SIPETagHeader.NAME.toLowerCase(Locale.ROOT), SIPETagParser.class);
++        parserTable.put(SIPIfMatchHeader.NAME.toLowerCase(Locale.ROOT), SIPIfMatchParser.class);
+ 
+         //IMS headers
+-        parserTable.put(PAccessNetworkInfoHeader.NAME.toLowerCase(), PAccessNetworkInfoParser.class);
+-        parserTable.put(PAssertedIdentityHeader.NAME.toLowerCase(), PAssertedIdentityParser.class);
+-        parserTable.put(PPreferredIdentityHeader.NAME.toLowerCase(), PPreferredIdentityParser.class);
+-        parserTable.put(PChargingVectorHeader.NAME.toLowerCase(), PChargingVectorParser.class);
+-        parserTable.put(PChargingFunctionAddressesHeader.NAME.toLowerCase(), PChargingFunctionAddressesParser.class);
+-        parserTable.put(PMediaAuthorizationHeader.NAME.toLowerCase(), PMediaAuthorizationParser.class);
+-        parserTable.put(PathHeader.NAME.toLowerCase(), PathParser.class);
+-        parserTable.put(PrivacyHeader.NAME.toLowerCase(), PrivacyParser.class);
+-        parserTable.put(ServiceRouteHeader.NAME.toLowerCase(), ServiceRouteParser.class);
+-        parserTable.put(PVisitedNetworkIDHeader.NAME.toLowerCase(), PVisitedNetworkIDParser.class);
++        parserTable.put(PAccessNetworkInfoHeader.NAME.toLowerCase(Locale.ROOT), PAccessNetworkInfoParser.class);
++        parserTable.put(PAssertedIdentityHeader.NAME.toLowerCase(Locale.ROOT), PAssertedIdentityParser.class);
++        parserTable.put(PPreferredIdentityHeader.NAME.toLowerCase(Locale.ROOT), PPreferredIdentityParser.class);
++        parserTable.put(PChargingVectorHeader.NAME.toLowerCase(Locale.ROOT), PChargingVectorParser.class);
++        parserTable.put(PChargingFunctionAddressesHeader.NAME.toLowerCase(Locale.ROOT), PChargingFunctionAddressesParser.class);
++        parserTable.put(PMediaAuthorizationHeader.NAME.toLowerCase(Locale.ROOT), PMediaAuthorizationParser.class);
++        parserTable.put(PathHeader.NAME.toLowerCase(Locale.ROOT), PathParser.class);
++        parserTable.put(PrivacyHeader.NAME.toLowerCase(Locale.ROOT), PrivacyParser.class);
++        parserTable.put(ServiceRouteHeader.NAME.toLowerCase(Locale.ROOT), ServiceRouteParser.class);
++        parserTable.put(PVisitedNetworkIDHeader.NAME.toLowerCase(Locale.ROOT), PVisitedNetworkIDParser.class);
+ 
+-        parserTable.put(PAssociatedURIHeader.NAME.toLowerCase(), PAssociatedURIParser.class);
+-        parserTable.put(PCalledPartyIDHeader.NAME.toLowerCase(), PCalledPartyIDParser.class);
++        parserTable.put(PAssociatedURIHeader.NAME.toLowerCase(Locale.ROOT), PAssociatedURIParser.class);
++        parserTable.put(PCalledPartyIDHeader.NAME.toLowerCase(Locale.ROOT), PCalledPartyIDParser.class);
+ 
+-        parserTable.put(SecurityServerHeader.NAME.toLowerCase(), SecurityServerParser.class);
+-        parserTable.put(SecurityClientHeader.NAME.toLowerCase(), SecurityClientParser.class);
+-        parserTable.put(SecurityVerifyHeader.NAME.toLowerCase(), SecurityVerifyParser.class);
++        parserTable.put(SecurityServerHeader.NAME.toLowerCase(Locale.ROOT), SecurityServerParser.class);
++        parserTable.put(SecurityClientHeader.NAME.toLowerCase(Locale.ROOT), SecurityClientParser.class);
++        parserTable.put(SecurityVerifyHeader.NAME.toLowerCase(Locale.ROOT), SecurityVerifyParser.class);
+ 
+ 
+         // Per RFC 3892 (pmusgrave)
+-        parserTable.put(ReferredBy.NAME.toLowerCase(), ReferredByParser.class);
++        parserTable.put(ReferredBy.NAME.toLowerCase(Locale.ROOT), ReferredByParser.class);
+         parserTable.put("b", ReferToParser.class);
+ 
+         // Per RFC4028 Session Timers (pmusgrave)
+-        parserTable.put(SessionExpires.NAME.toLowerCase(), SessionExpiresParser.class);
++        parserTable.put(SessionExpires.NAME.toLowerCase(Locale.ROOT), SessionExpiresParser.class);
+         parserTable.put("x", SessionExpiresParser.class);
+-        parserTable.put(MinSE.NAME.toLowerCase(), MinSEParser.class);
++        parserTable.put(MinSE.NAME.toLowerCase(Locale.ROOT), MinSEParser.class);
+         // (RFC4028 does not give a short form header for MinSE)
+ 
+         // Per RFC3891 (pmusgrave)
+-        parserTable.put(Replaces.NAME.toLowerCase(), ReplacesParser.class);
++        parserTable.put(Replaces.NAME.toLowerCase(Locale.ROOT), ReplacesParser.class);
+ 
+         // Per RFC3911 (jean deruelle)
+-        parserTable.put(Join.NAME.toLowerCase(), JoinParser.class);
++        parserTable.put(Join.NAME.toLowerCase(Locale.ROOT), JoinParser.class);
+         
+         //http://tools.ietf.org/html/draft-worley-references-05
+-        parserTable.put(References.NAME.toLowerCase(), ReferencesParser.class);
++        parserTable.put(References.NAME.toLowerCase(Locale.ROOT), ReferencesParser.class);
+     }
+ 
+diff --git a/java/gov/nist/javax/sip/parser/ViaParser.java b/java/gov/nist/javax/sip/parser/ViaParser.java
+index bc2d0f9..b4d40e9 100644
+--- a/java/gov/nist/javax/sip/parser/ViaParser.java
++++ b/java/gov/nist/javax/sip/parser/ViaParser.java
+@@ -26,4 +26,5 @@
+ package gov.nist.javax.sip.parser;
+ 
++import java.util.Locale;
+ import gov.nist.javax.sip.header.*;
+ import gov.nist.core.*;
+@@ -176,10 +177,10 @@ public class ViaParser extends HeaderParser {
+                     }
+                     NameValue nv = new NameValue(name.getTokenValue()
+-                            .toLowerCase(), str);
++                            .toLowerCase(Locale.ROOT), str);
+                     if (quoted)
+                         nv.setQuotedValue();
+                     return nv;
+                 } else {
+-                    return new NameValue(name.getTokenValue().toLowerCase(),
++                    return new NameValue(name.getTokenValue().toLowerCase(Locale.ROOT),
+                             null);
+                 }

@@ -15,3 +15,17 @@ Copyright (C) 2017 Siddhant Naik
 
 See [camera/README.md](camera/README.md) for the camera fixes, blob verification,
 and remote rebuild/device-test checklist.
+
+## Android 13 IMS
+
+Apply the NIST SIP patch once from the Android source root **before building**:
+
+```sh
+git -C external/nist-sip apply "$PWD/device/samsung/on7xelte/patches/external_nist-sip-locale.patch"
+```
+
+`ImsUri` uses the boot class path parser in `voip-common`. Its SIP tokens and
+lookup tables need locale-independent casing, including on Turkish systems.
+The patch targets Android 13 `external/nist-sip` (fd748a5). Keep the IMS APK
+on the existing platform signing path. Include the updated legacy radio service
+in the same build so the framework receives Base64 SIM authentication responses.
