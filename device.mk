@@ -373,7 +373,6 @@ PRODUCT_PACKAGES += \
     libsecims_shim \
     libext2_uuid:32
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/csc/customer.xml:$(TARGET_COPY_OUT_SYSTEM)/csc/customer.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.dbg.ims_volte_enable=1 \
