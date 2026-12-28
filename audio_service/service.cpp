@@ -16,6 +16,7 @@
 
 #define LOG_TAG "audiohalservice"
 
+#include <signal.h>
 #include <string>
 #include <vector>
 
@@ -45,6 +46,9 @@ static bool registerPassthroughServiceImplementations(Iter first, Iter last) {
 }
 
 int main(int /* argc */, char* /* argv */ []) {
+    // A closed call-audio socket should return EPIPE, not kill the entire HAL.
+    signal(SIGPIPE, SIG_IGN);
+
     // The software Bluetooth HAL probes stable AIDL services on system Binder.
     ABinderProcess_startThreadPool();
 
