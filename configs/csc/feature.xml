@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SamsungMobileFeature>
+    <FeatureSet>
+        <CscFeature_RIL_SupportImsService>true</CscFeature_RIL_SupportImsService>
+        <CscFeature_RIL_SupportVolte>true</CscFeature_RIL_SupportVolte>
+    </FeatureSet>
+</SamsungMobileFeature>
