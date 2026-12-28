@@ -6,7 +6,10 @@
 
 #include "RadioResponse.h"
 #include "Helpers.h"
-#include<string>
+#include <charconv>
+#include <openssl/base64.h>
+#include <string>
+#include <string_view>
 
 namespace android::hardware::radio::implementation {
 
@@ -677,8 +680,47 @@ Return<void> RadioResponse::getHardwareConfigResponse(
     return mRealRadioResponse->getHardwareConfigResponse(info, config);
 }
 
+// Samsung returns TS 31.102 AKA data as hex. Android expects Base64 for
+// SIM_AUTHENTICATION, unlike ordinary ICC I/O. Only convert known layouts.
+static std::string normalizeAka(std::string_view hex) {
+    // DB, RES (4..16), CK (16), IK (16), optional Kc (8), each length-prefixed.
+    constexpr size_t maxSize = 1 + 17 + 17 + 17 + 9;
+    if (hex.size() % 2 || hex.size() < 32 || hex.size() > 2 * maxSize) return {};
+
+    uint8_t data[maxSize];
+    const size_t len = hex.size() / 2;
+    for (size_t i = 0; i < len; ++i) {
+        const char* start = hex.data() + 2 * i;
+        auto result = std::from_chars(start, start + 2, data[i], 16);
+        if (result.ec != std::errc{} || result.ptr != start + 2) return {};
+    }
+
+    if (data[0] == 0xdb) {
+        const size_t res = data[1];
+        if (res < 4 || res > 16) return {};
+        const size_t end = 2 + res + 17 + 17;
+        if (len != end && !(len == end + 9 && data[end] == 8)) return {};
+        if (data[2 + res] != 16 || data[2 + res + 17] != 16) return {};
+    } else if (data[0] != 0xdc || len != 16 || data[1] != 14) {
+        // Synchronization failure: DC followed by length and 14 bytes of AUTS.
+        return {};
+    }
+
+    uint8_t encoded[4 * ((maxSize + 2) / 3) + 1];
+    const size_t size = EVP_EncodeBlock(encoded, data, len);
+    return std::string(reinterpret_cast<const char*>(encoded), size);
+}
+
 Return<void> RadioResponse::requestIccSimAuthenticationResponse(const V1_0::RadioResponseInfo& info,
                                                                 const V1_0::IccIoResult& result) {
+    if (info.error == V1_0::RadioError::NONE && result.sw1 == 0x90 && result.sw2 == 0) {
+        auto encoded = normalizeAka({result.simResponse.c_str(), result.simResponse.size()});
+        if (!encoded.empty()) {
+            auto converted = result;
+            converted.simResponse = encoded;
+            return mRealRadioResponse->requestIccSimAuthenticationResponse(info, converted);
+        }
+    }
     return mRealRadioResponse->requestIccSimAuthenticationResponse(info, result);
 }
 
